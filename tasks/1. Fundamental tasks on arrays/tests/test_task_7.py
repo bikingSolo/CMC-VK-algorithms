@@ -33,13 +33,24 @@ def test_move_zeros_examples(solver, nums, expected):
     assert nums == expected
 
 
-def test_preserves_relative_order_of_non_zero_elements(solver):
-    nums = [4, 0, 2, 0, 3, 0, 1]
-    expected = [4, 2, 3, 1, 0, 0, 0]
+@pytest.mark.parametrize(
+    "nums",
+    [
+        [4, 0, 2, 0, 3, 0, 1],
+        [0, 9, 0, 7, 0, 5, 0, 3],
+        [0, 3, 0, 1, 3, 0, 2, 1, 0],
+        [0, -2, 3, 0, -1, 3, 0, -2],
+        [5, 3, 5, 1],
+    ],
+)
+def test_preserves_relative_order_of_non_zero_elements(solver, nums):
+    original_non_zero = [value for value in nums if value != 0]
+    zero_count = nums.count(0)
 
     solver.move_zeros(nums)
 
-    assert nums == expected
+    assert [value for value in nums if value != 0] == original_non_zero
+    assert nums == original_non_zero + [0] * zero_count
 
 
 def test_all_zeros_remain_in_array(solver):
