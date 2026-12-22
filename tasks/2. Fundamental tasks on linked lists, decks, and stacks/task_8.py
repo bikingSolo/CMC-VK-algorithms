@@ -70,26 +70,24 @@ class Solution:
     def merge_two_lists(self, list1: LinkedList, list2: LinkedList):
         dummy = Node(None)
         dummy.next = list1.head
+        prev = dummy
+        p1 = list1.head
+        p2 = list2.head
 
-        i_prev = dummy
-        i = list1.head
-        j = list2.head
-
-        while i is not None and j is not None:
-            if i.val > j.val:
-                i_prev.next = j
-                next = j.next
-                j.next = i
-                i_prev = j
-                j = next
+        while p1 is not None and p2 is not None:
+            if p2.val < p1.val:
+                p2_next = p2.next
+                p2.next = p1
+                prev.next = p2
+                prev = p2
+                p2 = p2_next
             else:
-                i_prev = i
-                i = i.next
+                prev = p1
+                p1 = p1.next
 
-            
-        while j is not None:
-            i_prev.next = j
-            i_prev = j
-            j = j.next
+        if p2 is not None:
+            prev.next = p2
 
         list1.head = dummy.next
+
+        return list1
